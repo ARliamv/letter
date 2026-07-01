@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>💌</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Lato:ital,wght@1,300&display=swap" rel="stylesheet" />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      .title {
+        white-space: nowrap;
+        text-align: center;
+        font-size: 20px;
+      }
+
+      body {
+        background-color: #2f0909;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 10px;
+        overflow: hidden;
+        position: relative;
+      }
+
+      /* Twinkling Hearts Background Container */
+      .hearts-background {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        pointer-events: none;
+      }
+
+      /* Base Style for Twinkling Hearts */
+      .heart-particle {
+        position: absolute;
+        opacity: 0;
+        animation: twinkle 5s ease-in-out infinite;
+      }
+
+      @keyframes twinkle {
+        0%, 100% {
+          opacity: 0;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.1);
+        }
+      }
+
+      /* Helper Classes for Hearts */
+      .h-white { background-color: #ffffff; }
+      .h-lightgrey { background-color: #d3d3d3; }
+      .h-grey { background-color: #a9a9a9; }
+      
+      .h-xs { width: 4px; height: 4px; border-radius: 50%; }
+      .h-sm { width: 6px; height: 6px; border-radius: 50%; }
+      .h-md { width: 8px; height: 8px; border-radius: 50%; }
+      
+      .h-d1 { animation-delay: 0.5s; }
+      .h-d2 { animation-delay: 1s; }
+      .h-d3 { animation-delay: 1.5s; }
+      .h-d4 { animation-delay: 2s; }
+      .h-d5 { animation-delay: 2.5s; }
+
+      .card {
+        width: 90%;             
+        max-width: 720px;       
+        aspect-ratio: 16 / 10;  
+        position: relative;
+        perspective: 1400px;
+        transition: 1s;
+        opacity: 0;
+        transform: translateY(50px);
+        z-index: 2;
+      }
+
+      /* Fade-up animation for the card frame itself */
+      .card.show {
+        opacity: 1;
+        transform: translateY(0);
+        transition: transform 1s ease;
+      }
+
+      .card:hover {
+        transform: rotate(-5deg);
+      }
+
+      .card:hover .outside {
+        transform: rotateY(-130deg);
+      }
+
+      .outside,
+      .inside {
+        height: 100%;
+        width: 50%;
+        position: absolute;
+        left: 50%;
+        top: 0;
+      }
+
+      .inside {
+        background: linear-gradient(to left, #a61c34, #8a1328);
+        padding: 20px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        color: #ffe6e6;
+      }
+
+      .inside p {
+        font-size: clamp(14px, 2vw, 18px);
+        line-height: 1.4;
+        margin-bottom: 10px;
+        max-width: 85%;
+        font-weight: 400;
+      }
+
+      .inside p:last-of-type {
+        margin-bottom: 15px;
+      }
+
+      .inside h1 {
+        font-size: clamp(40px, 10vw, 80px);
+        line-height: 1.1;
+        color: #ffb3b3;
+        margin: 0;
+      }
+
+      .outside {
+        transform-style: preserve-3d;
+        z-index: 1;
+        transform-origin: left;
+        transition: 2s;
+        cursor: pointer;
+      }
+
+      .front,
+      .back {
+        height: 100%;
+        width: 100%;
+        position: absolute;
+        backface-visibility: hidden;
+      }
+
+      .front {
+        background: linear-gradient(to right, #a61c34, #8a1328);
+        color: #ffe6e6;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between; 
+        padding: 14% 0 2% 0;
+      }
+
+      .back {
+        transform: rotateY(180deg);
+        background: linear-gradient(to left, #a61c34, #8a1328);
+      }
+
+      .outside p {
+        font-size: clamp(16px, 2.2vw, 22px); 
+        text-align: center;
+        letter-spacing: 2px;
+        color: #ffe6e6;
+        font-weight: 600;
+        width: 90%;
+        margin: 0 auto;
+      }
+
+      /* Fixed Static Cake Container */
+      .cake-container {
+        position: absolute;    
+        bottom: 15%;           
+        left: 50%;
+        transform: translateX(-50%); 
+        width: 85%;
+        max-width: 250px; 
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      #cake {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      /* Static Candle */
+      .candle {
+        background: #ffffff;
+        border-radius: 10px;
+        position: absolute;
+        bottom: 17%; 
+        left: 50%;
+        width: 6px;
+        height: 35px;
+        margin-left: -3px;
+        z-index: 2;
+        backface-visibility: hidden;
+        opacity: 1;
+      }
+
+      .candle:after,
+      .candle:before {
+        background: rgba(255, 0, 0, 0.4);
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 2.2px;
+      }
+
+      .candle:after { top: 25%; left: 0; }
+      .candle:before { top: 45%; left: 0; }
+
+      .fire {
+        border-radius: 100%;
+        position: absolute;
+        top: -18px;
+        left: 50%;
+        margin-left: -3.3px;
+        width: 6.66px;
+        height: 18px;
+      }
+
+      .footer {
+        position: absolute;
+        bottom: 20px;       
+        left: 50%;
+        transform: translateX(-50%);
+        color: #ffb3b3;     
+        font-size: 14px;
+        letter-spacing: 1.5px;
+        font-family: "Poppins", sans-serif;
+        opacity: 0.8;
+        white-space: nowrap; 
+        z-index: 2;
+      }
+
+      /* Constant flickering */
+      .fire:nth-child(1) { animation: fireParticle 2s 0s infinite; }
+      .fire:nth-child(2) { animation: fireParticle 1.5s 0s infinite; }
+      .fire:nth-child(3) { animation: fireParticle 1s 0s infinite; }
+      .fire:nth-child(4) { animation: fireParticle 0.5s 0s infinite; }
+      .fire:nth-child(5) { animation: fireParticle 0.2s 0s infinite; }
+
+      @keyframes fireParticle {
+        0%, 100% {
+          background: rgba(254, 248, 97, 0.6);
+          box-shadow: 0 0 20px 5px rgba(248, 233, 209, 0.4);
+          transform: translateY(0) scale(1);
+        }
+        50% {
+          background: rgba(255, 50, 0, 0.2);
+          box-shadow: 0 0 30px 10px rgba(248, 233, 209, 0.2);
+          transform: translateY(-15px) scale(0);
+        }
+      }
+
+      /* Responsive adjustments */
+      @media (max-width: 768px) {
+        .inside { padding: 15px; }
+        .inside p { max-width: 95%; }
+        .cake-container { max-width: 200px; }
+        .candle { height: 28px; width: 5px; margin-left: -2.5px; }
+      }
+
+      @media (max-width: 480px) {
+        .inside p { font-size: 11px; margin-bottom: 5px; }
+        .inside h1 { font-size: 35px; }
+        .cake-container { max-width: 150px; }
+        .candle { height: 22px; width: 4px; margin-left: -2px; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <audio id="myMusic" src="aud.mp3" loop></audio>
+
+    <div class="hearts-background" id="hearts-bg"></div>
+
+    <div class="card">
+      <div class="outside">
+        <div class="front">
+          <p>To my Twin who always makes me smile💖</p>
+          
+          <div class="cake-container">
+            <div class="candle">
+                <div class="fire"></div>
+                <div class="fire"></div>
+                <div class="fire"></div>
+                <div class="fire"></div>
+                <div class="fire"></div>
+            </div>
+            
+            <svg id="cake" version="1.1" x="0px" y="0px" viewBox="0 0 200 500" xml:space="preserve">
+                <path fill="#ffb3b3" d="M173.667,427.569c-49.795,0-101.101,0-147.334,0c-3.999,0-4-16.002,0-16.002 c46.385,0,97.539,0,147.334,0C177.668,411.567,177.667,427.569,173.667,427.569z" />
+                <path fill="#ffe6e6" d="M102.242,427.569c5.348,0,14.079,0,17.462,0c0,0,17.026,0,27.504,0 c19.143,0,20.39-3.797,26.459,0c3,1.877,0,7.823,0,7.823c-2.412,2.258-58.328,0-73.667,0l0,0c-1.858,0-67.187,0-73.667,0 c0,0-4.125-4.983,0-7.823c5.201-3.58,16.085,0,23.725,0c8.841,0,20.762,0,20.762,0c3.686,0,8.597,0,19.511,0H102.242z" />
+                <path fill="#ffb3b3" d="M173.667,451.394c-49.298,0-102.782,0-147.334,0c-3.999,0-4-16.002,0-16.002 c44.697,0,96.586,0,147.334,0C177.667,435.392,177.668,451.394,173.667,451.394z" />
+                <path fill="#ffe6e6" d="M173.667,451.394c2.875,0,2.997,9.257,0,9.131c-22.662-0.956-32.09-0.956-41.756-0.956 c-14.48,0-17.884,0-30.163,0c-2.087,0-2.068,0-3.915,0c-13.333,0-8.963,0-23.088,0c-11.668,0-34.99-0.294-48.412,1.831 c-4.109,0.65-3.01-10.006,0-10.006C37.129,451.394,149.379,451.394,173.667,451.394z" />
+                <path fill="#ffb3b3" d="M173.667,475.571c-46.512,0-105.486,0-147.334,0c-3.999,0-4-16.002,0-16.002c43.566,0,97.96,0,147.334,0 C177.667,459.569,177.666,475.571,173.667,475.571z" />
+                <path fill="#ffffff" d="M111.547,415.233c-6.667-0.834-9.667,4.667-13.833,3.333c-19.649-6.291-8.158,22.176-14.5,22.334 c-6.667,0.166,2.833-18-13.333-22.167c-29.544-7.615-9.667,43.833-20.167,43.833c-10.333,0,8.004-55.006-16.833-39 c-7.5,4.833-9.508-3.78-9.299-7.004c0.799-12.329,23.592-7.153,38.132-7.329c10.234-0.124,20.238-1.505,38.287-2.167 c16.642-0.61,32.903,1.125,46.213,1.5c12.438,0.351,35.058-5.579,31.863,6.451c-5.532,20.833,1.25,28.216-4.409,27.883 c-7.606-0.447-6.058-37.895-20.62-23.333c-10.167,10.166-15.972-0.747-25,12C119.547,443.568,121.798,416.515,111.547,415.233z" />
+                <rect x="10" y="475.571" fill="#ffffff" width="180" height="4" />
+            </svg>
+          </div>
+          
+        </div>
+        <div class="back"></div>
+      </div>
+     <div class="inside">
+        <p class="title">Happy Blessed Birthday, Felix 🤍</p>
+        <p>I’m really grateful to have you in my life, Twin.</p>
+        <p>Thank you for all the laughs, memories, and for always making me smile.</p>
+        <p>I hope today brings you lots of happiness and everything you’ve been wishing for.🧸🎀</p>
+        <h1>🎁</h1>
+      </div>
+    </div>
+
+    <div class="footer">made with love by: Thiri</div>
+
+    <script>
+      const card = document.querySelector('.card');
+      const music = document.getElementById('myMusic');
+      let audioStarted = false;
+
+      // Card introduces itself via smooth fade-up
+      window.addEventListener("load", () => {
+        setTimeout(() => {
+          card.classList.add('show');
+        }, 100);
+
+        // Set a timer to trigger music 4 seconds (4000ms) after loading
+        setTimeout(() => {
+          attemptPlay();
+        }, 4000);
+      });
+
+      // Try to play audio automatically
+      function attemptPlay() {
+        if (audioStarted) return;
+        
+        music.play()
+          .then(() => {
+            audioStarted = true;
+            // Clean up global listeners if it played successfully
+            removeInteractionListeners();
+          })
+          .catch(error => {
+            console.log("Autoplay context blocked by browser. Awaiting interaction to execute standard delay payload.");
+          });
+      }
+
+      // Fallback: If blocked after 4 seconds, play immediately on first interaction
+      function playOnInteraction() {
+        attemptPlay();
+      }
+
+      // Bind basic action configurations
+      window.addEventListener('click', playOnInteraction);
+      window.addEventListener('pointerdown', playOnInteraction);
+      card.addEventListener('mouseenter', playOnInteraction);
+
+      function removeInteractionListeners() {
+        window.removeEventListener('click', playOnInteraction);
+        window.removeEventListener('pointerdown', playOnInteraction);
+        card.removeEventListener('mouseenter', playOnInteraction);
+      }
+
+      // Script to generate randomized twinkling background hearts
+      function createTwinklingHearts(count) {
+        const container = document.getElementById('hearts-bg');
+        const colors = ['h-white', 'h-lightgrey', 'h-grey'];
+        const sizes = ['h-xs', 'h-sm', 'h-md'];
+        const delays = ['h-d1', 'h-d2', 'h-d3', 'h-d4', 'h-d5'];
+
+        for (let i = 0; i < count; i++) {
+          const heart = document.createElement('div');
+          heart.classList.add('heart-particle');
+
+          heart.classList.add(colors[Math.floor(Math.random() * colors.length)]);
+          heart.classList.add(sizes[Math.floor(Math.random() * sizes.length)]);
+          heart.classList.add(delays[Math.floor(Math.random() * delays.length)]);
+
+          heart.style.top = Math.random() * 100 + '%';
+          heart.style.left = Math.random() * 100 + '%';
+
+          container.appendChild(heart);
+        }
+      }
+
+      createTwinklingHearts(100);
+    </script>
+  </body>
+</html>
